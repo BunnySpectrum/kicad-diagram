@@ -1,0 +1,149 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42.15 58.66 151.92 88.42" width="151.92mm" height="88.42mm">
+  <g id="pwr-5v-1" transform="translate(57.15,73.66)">
+    <path d="M-0.76,1.27 L0.00,2.54" fill="none" stroke="#840000" stroke-width="0.2540" />
+    <path d="M0.00,2.54 L0.76,1.27" fill="none" stroke="#840000" stroke-width="0.2540" />
+    <path d="M0.00,0.00 L0.00,2.54" fill="none" stroke="#840000" stroke-width="0.2540" />
+    <line x1="0.00" y1="0.00" x2="0.00" y2="2.54" stroke="#840000" stroke-width="0.2540" />
+    <text x="0.00" y="-5.08" font-family="monospace" font-size="1.27" fill="#006464" text-anchor="middle">+5V</text>
+  </g>
+  <g id="opamp-u4" transform="translate(147.32,92.71)">
+    <path d="M-5.08,5.08 L5.08,0.00 L-5.08,-5.08 L-5.08,5.08" fill="#FFFFC2" stroke="#840000" stroke-width="0.2540" />
+    <line x1="-7.62" y1="2.54" x2="-5.08" y2="2.54" stroke="#840000" stroke-width="0.2540" />
+    <line x1="-7.62" y1="-2.54" x2="-5.08" y2="-2.54" stroke="#840000" stroke-width="0.2540" />
+    <line x1="7.62" y1="0.00" x2="5.08" y2="0.00" stroke="#840000" stroke-width="0.2540" />
+    <text x="0.00" y="5.08" font-family="monospace" font-size="1.27" fill="#006464" text-anchor="start">U4</text>
+    <text x="0.00" y="-5.08" font-family="monospace" font-size="1.27" fill="#006464" text-anchor="start">LM358</text>
+  </g>
+  <g id="mixer-u2" transform="translate(90.17,90.17)">
+    <rect x="-6.35" y="-6.35" width="12.70" height="12.70" fill="#FFFFC2" stroke="#840000" stroke-width="0.2540" />
+    <path d="M3.17,-3.81 L-3.17,3.81" fill="none" stroke="#840000" stroke-width="0.2540" />
+    <circle cx="0.00" cy="0.00" r="5.08" fill="none" stroke="#840000" stroke-width="0.2540" />
+    <path d="M-3.81,-3.17 L3.17,3.81" fill="none" stroke="#840000" stroke-width="0.2540" />
+    <line x1="10.16" y1="0.00" x2="5.08" y2="0.00" stroke="#840000" stroke-width="0.2540" />
+    <line x1="5.08" y1="-10.16" x2="5.08" y2="-6.35" stroke="#840000" stroke-width="0.2540" />
+    <line x1="5.08" y1="-10.16" x2="5.08" y2="-6.35" stroke="#840000" stroke-width="0.2540" />
+    <line x1="5.08" y1="-10.16" x2="5.08" y2="-6.35" stroke="#840000" stroke-width="0.2540" />
+    <line x1="0.00" y1="-10.16" x2="-0.00" y2="-5.08" stroke="#840000" stroke-width="0.2540" />
+    <line x1="-10.16" y1="0.00" x2="-5.08" y2="0.00" stroke="#840000" stroke-width="0.2540" />
+    <text x="6.35" y="7.62" font-family="monospace" font-size="1.27" fill="#006464" text-anchor="start">U2</text>
+    <text x="-6.35" y="7.62" font-family="monospace" font-size="1.27" fill="#006464" text-anchor="start">ADE-6</text>
+  </g>
+  <g id="gnd-12" transform="translate(77.47,132.08)">
+    <path d="M0.00,0.00 L0.00,-1.27 L1.27,-1.27 L0.00,-2.54 L-1.27,-1.27 L0.00,-1.27" fill="none" stroke="#840000" stroke-width="0.2540" />
+    <line x1="0.00" y1="0.00" x2="-0.00" y2="-2.54" stroke="#840000" stroke-width="0.2540" />
+    <text x="0.00" y="5.08" font-family="monospace" font-size="1.27" fill="#006464" text-anchor="middle">GND</text>
+  </g>
+  <g id="oscillator-y1" transform="translate(77.47,120.65)">
+    <rect x="-7.62" y="-5.08" width="15.24" height="10.16" fill="#FFFFC2" stroke="#840000" stroke-width="0.2540" />
+    <path d="M-5.71,1.91 L-5.08,1.91 L-5.08,3.17 L-4.45,3.17 L-4.45,1.91 L-3.81,1.91 L-3.81,3.17 L-3.17,3.17 L-3.17,1.91" fill="none" stroke="#840000" stroke-width="0.2540" />
+    <line x1="-10.16" y1="0.00" x2="-7.62" y2="0.00" stroke="#840000" stroke-width="0.2540" />
+    <line x1="0.00" y1="7.62" x2="-0.00" y2="5.08" stroke="#840000" stroke-width="0.2540" />
+    <line x1="0.00" y1="-7.62" x2="0.00" y2="-5.08" stroke="#840000" stroke-width="0.2540" />
+    <line x1="10.16" y1="0.00" x2="7.62" y2="0.00" stroke="#840000" stroke-width="0.2540" />
+    <text x="-8.89" y="6.35" font-family="monospace" font-size="1.27" fill="#006464" text-anchor="start">Y1</text>
+    <text x="3.81" y="6.35" font-family="monospace" font-size="1.27" fill="#006464" text-anchor="start">LO1 10.7MHz</text>
+  </g>
+  <g id="pwr-5v-2" transform="translate(110.49,111.76)">
+    <path d="M-0.76,1.27 L0.00,2.54" fill="none" stroke="#840000" stroke-width="0.2540" />
+    <path d="M0.00,2.54 L0.76,1.27" fill="none" stroke="#840000" stroke-width="0.2540" />
+    <path d="M0.00,0.00 L0.00,2.54" fill="none" stroke="#840000" stroke-width="0.2540" />
+    <line x1="0.00" y1="0.00" x2="0.00" y2="2.54" stroke="#840000" stroke-width="0.2540" />
+    <text x="0.00" y="-5.08" font-family="monospace" font-size="1.27" fill="#006464" text-anchor="middle">+5V</text>
+  </g>
+  <g id="mixer-u3" transform="translate(123.19,90.17)">
+    <rect x="-6.35" y="-6.35" width="12.70" height="12.70" fill="#FFFFC2" stroke="#840000" stroke-width="0.2540" />
+    <path d="M3.17,-3.81 L-3.17,3.81" fill="none" stroke="#840000" stroke-width="0.2540" />
+    <circle cx="0.00" cy="0.00" r="5.08" fill="none" stroke="#840000" stroke-width="0.2540" />
+    <path d="M-3.81,-3.17 L3.17,3.81" fill="none" stroke="#840000" stroke-width="0.2540" />
+    <line x1="10.16" y1="0.00" x2="5.08" y2="0.00" stroke="#840000" stroke-width="0.2540" />
+    <line x1="5.08" y1="-10.16" x2="5.08" y2="-6.35" stroke="#840000" stroke-width="0.2540" />
+    <line x1="5.08" y1="-10.16" x2="5.08" y2="-6.35" stroke="#840000" stroke-width="0.2540" />
+    <line x1="5.08" y1="-10.16" x2="5.08" y2="-6.35" stroke="#840000" stroke-width="0.2540" />
+    <line x1="0.00" y1="-10.16" x2="-0.00" y2="-5.08" stroke="#840000" stroke-width="0.2540" />
+    <line x1="-10.16" y1="0.00" x2="-5.08" y2="0.00" stroke="#840000" stroke-width="0.2540" />
+    <text x="6.35" y="7.62" font-family="monospace" font-size="1.27" fill="#006464" text-anchor="start">U3</text>
+    <text x="-6.35" y="7.62" font-family="monospace" font-size="1.27" fill="#006464" text-anchor="start">ADE-6</text>
+  </g>
+  <g id="dac-u1" transform="translate(57.15,87.63)">
+    <rect x="-7.62" y="-7.62" width="15.24" height="15.24" fill="#FFFFC2" stroke="#840000" stroke-width="0.2540" />
+    <line x1="-10.16" y1="5.08" x2="-7.62" y2="5.08" stroke="#840000" stroke-width="0.2540" />
+    <line x1="-10.16" y1="2.54" x2="-7.62" y2="2.54" stroke="#840000" stroke-width="0.2540" />
+    <line x1="-10.16" y1="-5.08" x2="-7.62" y2="-5.08" stroke="#840000" stroke-width="0.2540" />
+    <line x1="0.00" y1="10.16" x2="-0.00" y2="7.62" stroke="#840000" stroke-width="0.2540" />
+    <line x1="0.00" y1="-10.16" x2="0.00" y2="-7.62" stroke="#840000" stroke-width="0.2540" />
+    <line x1="5.08" y1="10.16" x2="5.08" y2="7.62" stroke="#840000" stroke-width="0.2540" />
+    <line x1="10.16" y1="-2.54" x2="7.62" y2="-2.54" stroke="#840000" stroke-width="0.2540" />
+    <line x1="10.16" y1="-5.08" x2="7.62" y2="-5.08" stroke="#840000" stroke-width="0.2540" />
+    <text x="7.87" y="-10.16" font-family="monospace" font-size="1.27" fill="#006464" text-anchor="start">U1</text>
+    <text x="7.87" y="-12.19" font-family="monospace" font-size="1.27" fill="#006464" text-anchor="start">DAC8552</text>
+  </g>
+  <g id="gnd-8" transform="translate(95.25,104.14)">
+    <path d="M0.00,0.00 L0.00,-1.27 L1.27,-1.27 L0.00,-2.54 L-1.27,-1.27 L0.00,-1.27" fill="none" stroke="#840000" stroke-width="0.2540" />
+    <line x1="0.00" y1="0.00" x2="-0.00" y2="-2.54" stroke="#840000" stroke-width="0.2540" />
+    <text x="0.00" y="5.08" font-family="monospace" font-size="1.27" fill="#006464" text-anchor="middle">GND</text>
+  </g>
+  <g id="gnd-7" transform="translate(57.15,101.60)">
+    <path d="M0.00,0.00 L0.00,-1.27 L1.27,-1.27 L0.00,-2.54 L-1.27,-1.27 L0.00,-1.27" fill="none" stroke="#840000" stroke-width="0.2540" />
+    <line x1="0.00" y1="0.00" x2="-0.00" y2="-2.54" stroke="#840000" stroke-width="0.2540" />
+    <text x="0.00" y="5.08" font-family="monospace" font-size="1.27" fill="#006464" text-anchor="middle">GND</text>
+  </g>
+  <g id="pwr-5v-4" transform="translate(77.47,111.76)">
+    <path d="M-0.76,1.27 L0.00,2.54" fill="none" stroke="#840000" stroke-width="0.2540" />
+    <path d="M0.00,2.54 L0.76,1.27" fill="none" stroke="#840000" stroke-width="0.2540" />
+    <path d="M0.00,0.00 L0.00,2.54" fill="none" stroke="#840000" stroke-width="0.2540" />
+    <line x1="0.00" y1="0.00" x2="0.00" y2="2.54" stroke="#840000" stroke-width="0.2540" />
+    <text x="0.00" y="-5.08" font-family="monospace" font-size="1.27" fill="#006464" text-anchor="middle">+5V</text>
+  </g>
+  <g id="gnd-5" transform="translate(128.27,104.14)">
+    <path d="M0.00,0.00 L0.00,-1.27 L1.27,-1.27 L0.00,-2.54 L-1.27,-1.27 L0.00,-1.27" fill="none" stroke="#840000" stroke-width="0.2540" />
+    <line x1="0.00" y1="0.00" x2="-0.00" y2="-2.54" stroke="#840000" stroke-width="0.2540" />
+    <text x="0.00" y="5.08" font-family="monospace" font-size="1.27" fill="#006464" text-anchor="middle">GND</text>
+  </g>
+  <g id="gnd-3" transform="translate(110.49,132.08)">
+    <path d="M0.00,0.00 L0.00,-1.27 L1.27,-1.27 L0.00,-2.54 L-1.27,-1.27 L0.00,-1.27" fill="none" stroke="#840000" stroke-width="0.2540" />
+    <line x1="0.00" y1="0.00" x2="-0.00" y2="-2.54" stroke="#840000" stroke-width="0.2540" />
+    <text x="0.00" y="5.08" font-family="monospace" font-size="1.27" fill="#006464" text-anchor="middle">GND</text>
+  </g>
+  <g id="oscillator-y2" transform="translate(110.49,120.65)">
+    <rect x="-7.62" y="-5.08" width="15.24" height="10.16" fill="#FFFFC2" stroke="#840000" stroke-width="0.2540" />
+    <path d="M-5.71,1.91 L-5.08,1.91 L-5.08,3.17 L-4.45,3.17 L-4.45,1.91 L-3.81,1.91 L-3.81,3.17 L-3.17,3.17 L-3.17,1.91" fill="none" stroke="#840000" stroke-width="0.2540" />
+    <line x1="-10.16" y1="0.00" x2="-7.62" y2="0.00" stroke="#840000" stroke-width="0.2540" />
+    <line x1="0.00" y1="7.62" x2="-0.00" y2="5.08" stroke="#840000" stroke-width="0.2540" />
+    <line x1="0.00" y1="-7.62" x2="0.00" y2="-5.08" stroke="#840000" stroke-width="0.2540" />
+    <line x1="10.16" y1="0.00" x2="7.62" y2="0.00" stroke="#840000" stroke-width="0.2540" />
+    <text x="-8.89" y="6.35" font-family="monospace" font-size="1.27" fill="#006464" text-anchor="start">Y2</text>
+    <text x="3.81" y="6.35" font-family="monospace" font-size="1.27" fill="#006464" text-anchor="start">LO1 10.7MHz</text>
+  </g>
+  <g id="antenna-ae1" transform="translate(179.07,86.36)">
+    <path d="M0.00,2.54 L0.00,-3.81" fill="none" stroke="#840000" stroke-width="0.2540" />
+    <path d="M1.27,2.54 L0.00,-2.54 L-1.27,2.54" fill="none" stroke="#840000" stroke-width="0.2540" />
+    <line x1="0.00" y1="-5.08" x2="0.00" y2="-2.54" stroke="#840000" stroke-width="0.2540" />
+    <text x="2.79" y="2.54" font-family="monospace" font-size="1.27" fill="#006464" text-anchor="start">AE1</text>
+    <text x="2.29" y="-0.25" font-family="monospace" font-size="1.27" fill="#006464" text-anchor="start">Antenna</text>
+  </g>
+  <path d="M123.19,120.65 L120.65,120.65" fill="none" stroke="#00AA00" stroke-width="0.2540" />
+  <path d="M128.27,100.33 L128.27,104.14" fill="none" stroke="#00AA00" stroke-width="0.2540" />
+  <path d="M77.47,128.27 L77.47,132.08" fill="none" stroke="#00AA00" stroke-width="0.2540" />
+  <path d="M77.47,113.03 L77.47,111.76" fill="none" stroke="#00AA00" stroke-width="0.2540" />
+  <path d="M110.49,113.03 L110.49,111.76" fill="none" stroke="#00AA00" stroke-width="0.2540" />
+  <path d="M90.17,120.65 L87.63,120.65" fill="none" stroke="#00AA00" stroke-width="0.2540" />
+  <path d="M90.17,100.33 L90.17,120.65" fill="none" stroke="#00AA00" stroke-width="0.2540" />
+  <path d="M123.19,100.33 L123.19,120.65" fill="none" stroke="#00AA00" stroke-width="0.2540" />
+  <path d="M179.07,92.71 L158.75,92.71" fill="none" stroke="#00AA00" stroke-width="0.2540" />
+  <path d="M154.94,92.71 L158.75,92.71" fill="none" stroke="#00AA00" stroke-width="0.2540" />
+  <path d="M135.89,102.87 L135.89,95.25" fill="none" stroke="#00AA00" stroke-width="0.2540" />
+  <path d="M179.07,91.44 L179.07,92.71" fill="none" stroke="#00AA00" stroke-width="0.2540" />
+  <path d="M67.31,90.17 L80.01,90.17" fill="none" stroke="#00AA00" stroke-width="0.2540" />
+  <path d="M100.33,90.17 L113.03,90.17" fill="none" stroke="#00AA00" stroke-width="0.2540" />
+  <path d="M110.49,128.27 L110.49,132.08" fill="none" stroke="#00AA00" stroke-width="0.2540" />
+  <path d="M57.15,97.79 L57.15,101.60" fill="none" stroke="#00AA00" stroke-width="0.2540" />
+  <path d="M135.89,95.25 L139.70,95.25" fill="none" stroke="#00AA00" stroke-width="0.2540" />
+  <path d="M133.35,90.17 L139.70,90.17" fill="none" stroke="#00AA00" stroke-width="0.2540" />
+  <path d="M158.75,102.87 L135.89,102.87" fill="none" stroke="#00AA00" stroke-width="0.2540" />
+  <path d="M57.15,77.47 L57.15,73.66" fill="none" stroke="#00AA00" stroke-width="0.2540" />
+  <path d="M158.75,92.71 L158.75,102.87" fill="none" stroke="#00AA00" stroke-width="0.2540" />
+  <path d="M95.25,100.33 L95.25,104.14" fill="none" stroke="#00AA00" stroke-width="0.2540" />
+  <circle cx="158.75" cy="92.71" r="0.5" fill="#00AA00" />
+  <text x="104.14" y="90.17" font-family="monospace" font-size="1.27" fill="#006464" id="label-if-freq-x">IF_FREQ_X</text>
+</svg>

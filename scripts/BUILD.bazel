@@ -1,0 +1,10 @@
+load("@rules_python//python:defs.bzl", "py_binary")
+
+py_binary(
+    name = "edit_schematic",
+    srcs = ["edit_schematic.py"],
+    data = ["//demo-diagram:schematic"],
+    deps = [
+        "@pip//kicad_sch_api",
+    ],
+)
