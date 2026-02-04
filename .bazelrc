@@ -1,0 +1,5 @@
+common --enable_bzlmod
+
+test --test_output=errors
+
+build --jobs=auto

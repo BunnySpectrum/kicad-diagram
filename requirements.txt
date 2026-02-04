@@ -1,0 +1,3 @@
+kicad-sch-api
+kiutils>=1.4.0
+click

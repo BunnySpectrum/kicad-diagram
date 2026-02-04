@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+.venv/
+.ruff_cache/
+
+# Bazel
+bazel-bin
+bazel-out
+bazel-testlogs
+bazel-kicad-diagram
+
+# Build / render outputs
+outputs/
+renders/
+tmp/
+tmp_render/
+output.gif
+output.mp4
+
+# Claude Code
+.claude/
+
+# MCP
+.mcp-cad/
+.mcp.json

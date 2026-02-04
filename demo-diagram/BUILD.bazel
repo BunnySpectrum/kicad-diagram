@@ -1,0 +1,10 @@
+exports_files(
+    ["demo-diagram.kicad_sch"],
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "schematic",
+    srcs = ["demo-diagram.kicad_sch"],
+    visibility = ["//visibility:public"],
+)
