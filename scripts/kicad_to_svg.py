@@ -439,6 +439,8 @@ class SchematicRenderer:
         line.set("y2", f"{inner_y_svg:.2f}")
         line.set("stroke", COLOR_COMPONENT)
         line.set("stroke-width", f"{STROKE_DEFAULT:.4f}")
+        if pin.number:
+            line.set("data-pin", pin.number)
 
         # Determine if we should show pin name and number
         show_name = True
