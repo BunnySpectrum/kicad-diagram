@@ -43,6 +43,9 @@ VIEWBOX_PADDING = 5.0
 # Pin length default
 PIN_LENGTH_DEFAULT = 2.54  # mm
 
+# Font scaling factor (1.0 = KiCad default size)
+FONT_SCALE = 1/3.0
+
 
 # =============================================================================
 # ID Generation
@@ -86,6 +89,25 @@ def text_to_id(text: str) -> str:
     text_id = re.sub(r"[^a-zA-Z0-9]", "-", text.lower())
     text_id = re.sub(r"-+", "-", text_id).strip("-")
     return f"label-{text_id}" if text_id else None
+
+
+def clean_kicad_text(text: str) -> str:
+    """Clean KiCad text formatting markers.
+
+    KiCad uses:
+    - ~{text} for overline (active low)
+    - _{text} for subscript
+    - ^{text} for superscript
+
+    We strip these for plain text rendering.
+    """
+    if not text:
+        return ""
+    # Remove formatting markers, keeping the text inside braces
+    text = re.sub(r"[~_^]\{([^}]*)\}", r"\1", text)
+    # Also handle simple ~ prefix (older format)
+    text = text.replace("~", "")
+    return text
 
 
 # =============================================================================
@@ -306,7 +328,7 @@ class SchematicRenderer:
 
             # Render pins
             for pin in unit.pins:
-                self._render_pin(pin, local_transform, group)
+                self._render_pin(pin, local_transform, group, lib_sym)
 
         # Render property text (Reference, Value)
         for prop in sym.properties:
@@ -388,29 +410,108 @@ class SchematicRenderer:
         path.set("stroke", COLOR_COMPONENT)
         path.set("stroke-width", f"{self._get_stroke_width(arc):.4f}")
 
-    def _render_pin(self, pin, transform: Transform, parent: ET.Element):
-        """Render a symbol pin as a line."""
+    def _render_pin(self, pin, transform: Transform, parent: ET.Element, lib_sym=None):
+        """Render a symbol pin as a line with optional name and number."""
+        # Skip hidden pins
+        if pin.hide:
+            return
+
         # Pin position is the connection point
         px, py = pin.position.X, pin.position.Y
         length = pin.length if pin.length else PIN_LENGTH_DEFAULT
 
-        # Calculate pin end based on angle
+        # Calculate pin end (inner end, toward symbol body) based on angle
         angle = pin.position.angle if pin.position.angle else 0
         rad = math.radians(angle)
-        ex = px + length * math.cos(rad)
-        ey = py + length * math.sin(rad)
+        # Inner end is where pin meets symbol body
+        inner_x = px + length * math.cos(rad)
+        inner_y = py + length * math.sin(rad)
 
-        # Apply transform
-        px, py = transform.apply(px, py)
-        ex, ey = transform.apply(ex, ey)
+        # Apply transform to get SVG coordinates
+        outer_x, outer_y = transform.apply(px, py)  # Connection point (outer)
+        inner_x_svg, inner_y_svg = transform.apply(inner_x, inner_y)  # Symbol body (inner)
 
+        # Render pin line
         line = ET.SubElement(parent, "line")
-        line.set("x1", f"{px:.2f}")
-        line.set("y1", f"{py:.2f}")
-        line.set("x2", f"{ex:.2f}")
-        line.set("y2", f"{ey:.2f}")
+        line.set("x1", f"{outer_x:.2f}")
+        line.set("y1", f"{outer_y:.2f}")
+        line.set("x2", f"{inner_x_svg:.2f}")
+        line.set("y2", f"{inner_y_svg:.2f}")
         line.set("stroke", COLOR_COMPONENT)
         line.set("stroke-width", f"{STROKE_DEFAULT:.4f}")
+
+        # Determine if we should show pin name and number
+        show_name = True
+        show_number = True
+        name_offset = 0.5  # Default offset from pin end
+
+        if lib_sym:
+            show_name = not lib_sym.pinNamesHide
+            show_number = not lib_sym.hidePinNumbers
+            if lib_sym.pinNamesOffset:
+                name_offset = lib_sym.pinNamesOffset
+
+        # Get pin name and number
+        pin_name = clean_kicad_text(pin.name) if pin.name else ""
+        pin_number = pin.number if pin.number else ""
+
+        # Skip rendering if name is just "~" (no connect)
+        if pin_name == "~" or pin_name == "":
+            show_name = False
+
+        # Font size for pin text
+        font_size = 1.0
+
+        # Render pin name (at inner end, inside symbol)
+        if show_name and pin_name:
+            name_text = ET.SubElement(parent, "text")
+            name_text.set("font-family", "monospace")
+            name_text.set("font-size", f"{font_size * FONT_SCALE:.2f}mm")
+            name_text.set("fill", COLOR_TEXT)
+
+            # Position name just inside the symbol from pin end
+            # Offset based on pin angle (in SVG coords after transform)
+            # Note: transform already flipped Y, so we work in SVG space
+            if abs(inner_x_svg - outer_x) > abs(inner_y_svg - outer_y):
+                # Horizontal pin
+                if inner_x_svg > outer_x:  # Pin points right
+                    name_text.set("x", f"{inner_x_svg + name_offset:.2f}")
+                    name_text.set("text-anchor", "start")
+                else:  # Pin points left
+                    name_text.set("x", f"{inner_x_svg - name_offset:.2f}")
+                    name_text.set("text-anchor", "end")
+                name_text.set("y", f"{inner_y_svg + 0.4:.2f}")
+            else:
+                # Vertical pin
+                name_text.set("x", f"{inner_x_svg:.2f}")
+                name_text.set("text-anchor", "middle")
+                if inner_y_svg > outer_y:  # Pin points down
+                    name_text.set("y", f"{inner_y_svg + font_size + name_offset:.2f}")
+                else:  # Pin points up
+                    name_text.set("y", f"{inner_y_svg - name_offset:.2f}")
+
+            name_text.text = pin_name
+
+        # Render pin number (at outer end, near connection point)
+        if show_number and pin_number:
+            num_text = ET.SubElement(parent, "text")
+            num_text.set("font-family", "monospace")
+            num_text.set("font-size", f"{font_size * 0.8 * FONT_SCALE:.2f}mm")
+            num_text.set("fill", COLOR_TEXT)
+
+            # Position number near connection point, offset perpendicular to pin
+            if abs(inner_x_svg - outer_x) > abs(inner_y_svg - outer_y):
+                # Horizontal pin - number above/below
+                num_text.set("x", f"{outer_x + (inner_x_svg - outer_x) * 0.3:.2f}")
+                num_text.set("y", f"{outer_y - 0.5:.2f}")
+                num_text.set("text-anchor", "middle")
+            else:
+                # Vertical pin - number left/right
+                num_text.set("x", f"{outer_x + 0.5:.2f}")
+                num_text.set("y", f"{outer_y + (inner_y_svg - outer_y) * 0.3:.2f}")
+                num_text.set("text-anchor", "start")
+
+            num_text.text = pin_number
 
     def _render_property_text(self, prop, transform: Transform, parent: ET.Element):
         """Render a property (Reference/Value) as text."""
@@ -440,7 +541,7 @@ class SchematicRenderer:
             font_size = prop.effects.font.height
 
         text.set("font-family", "monospace")
-        text.set("font-size", f"{font_size:.2f}")
+        text.set("font-size", f"{font_size * FONT_SCALE:.2f}mm")
         text.set("fill", COLOR_TEXT)
 
         # Text anchor
@@ -502,7 +603,7 @@ class SchematicRenderer:
         text.set("x", f"{pos.X:.2f}")
         text.set("y", f"{pos.Y:.2f}")
         text.set("font-family", "monospace")
-        text.set("font-size", "1.27")
+        text.set("font-size", f"{1.27 * FONT_SCALE:.2f}mm")
         text.set("fill", COLOR_TEXT)
 
         label_id = text_to_id(label.text)
@@ -525,7 +626,7 @@ class SchematicRenderer:
         text.set("x", f"{pos.X:.2f}")
         text.set("y", f"{pos.Y:.2f}")
         text.set("font-family", "monospace")
-        text.set("font-size", "1.27")
+        text.set("font-size", f"{1.27 * FONT_SCALE:.2f}mm")
         text.set("fill", COLOR_TEXT)
 
         label_id = text_to_id(glabel.text)
@@ -548,7 +649,7 @@ class SchematicRenderer:
         text.set("x", f"{pos.X:.2f}")
         text.set("y", f"{pos.Y:.2f}")
         text.set("font-family", "monospace")
-        text.set("font-size", "1.27")
+        text.set("font-size", f"{1.27 * FONT_SCALE:.2f}mm")
         text.set("fill", COLOR_TEXT)
 
         text.text = txt.text
